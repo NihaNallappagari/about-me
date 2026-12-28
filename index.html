@@ -586,6 +586,34 @@
     color:var(--ink-soft);
   }
   .verdict strong{ color:var(--ink); }
+  .copy-prompt{
+    font:600 .82rem "Work Sans", sans-serif;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--teal);
+    background:transparent;
+    color:var(--teal);
+    cursor:pointer;
+  }
+  .prompt-box{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    max-height:340px;
+    overflow-y:auto;
+    margin:12px 0 0;
+    padding:16px 18px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--paper);
+    color:var(--ink);
+    font:.8rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (max-width:640px){
+    .item{ flex-wrap:wrap; gap:10px; }
+    .item .name{ flex:1 1 calc(100% - 21px); }
+    .item .pill{ margin-left:21px; font-size:.62rem; padding:4px 8px; }
+    .item .story{ font-size:.74rem; }
+  }
 
   .empty-post{
     grid-column:1/-1;
@@ -649,6 +677,12 @@
   .tab-panel{ animation:fade-in .4s ease; }
   @keyframes fade-in{ from{ opacity:0; } to{ opacity:1; } }
   .about-hero{ padding-block:56px 48px; }
+
+  @media (max-width:640px){
+    .nav-row{ gap:10px; }
+    .brand{ font-size:.92rem; line-height:1.15; }
+    .tab-btn{ font-size:.74rem; padding:7px 10px; }
+  }
 
   /* ---------- accordion categories ---------- */
   .cat-head{ cursor:pointer; user-select:none; }
@@ -924,10 +958,11 @@
           <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
         </div>
         <div class="items">
-          <div class="item status-notstarted">
+          <div class="item status-progress">
             <span class="dot"></span>
             <span class="name">Open a custodial brokerage account (UTMA) for my son</span>
-            <span class="pill">Not started</span>
+            <span class="pill">In progress</span>
+            <a href="#post-utma" class="story" data-open-post="utma">Read the research →</a>
           </div>
           <div class="item status-done">
             <span class="dot"></span>
@@ -1070,6 +1105,12 @@
         <p>Why I opened a Vanguard Nevada 529, how the tax rules work, what happens if he doesn't go to college, and why a 529 and a custodial account do different jobs.</p>
         <span class="post-link">Read the full research →</span>
       </a>
+      <a class="post" href="#post-utma" data-open-post="utma">
+        <span class="meta">Basics to Secure · Dec 2026</span>
+        <h3>A UTMA for my son: the flexible account next to his 529</h3>
+        <p>What a custodial account is, the catches to know before you open one, how it's taxed, how it compares with a 529, and the prompt I use to research funds.</p>
+        <span class="post-link">Read the full research →</span>
+      </a>
       <div class="empty-post">
         <span class="glyph">🌱</span>
         <h3>More on the way</h3>
@@ -1207,6 +1248,114 @@
 
       <div class="verdict">
         <strong>The verdict:</strong> a 529 is the right home for money you expect to go toward school. I kept it as the education bucket and handled other long-term savings for my son separately, so one account's rules don't limit the other. Open it early, because the account's age matters for features like the Roth rollover.
+      </div>
+    </article>
+    <article data-post="utma">
+      <div class="article-meta">Basics to Secure · Research, Dec 2026</div>
+      <h2>A UTMA for my son: the flexible account next to his 529</h2>
+      <p>A 529 covers education. I also wanted something that can grow for 18+ years and be used for anything that benefits him. That's what a custodial brokerage account, or UTMA (Uniform Transfers to Minors Act), is for.</p>
+
+      <h3>The summary, for other parents</h3>
+      <ul>
+        <li><strong>What it is:</strong> a regular investment account you manage for your child. The money is legally theirs from the first dollar, and you can spend it only for their benefit.</li>
+        <li><strong>Why consider it:</strong> it isn't limited to education, and you can invest in almost any stock, ETF or fund.</li>
+        <li><strong>The biggest catch:</strong> you can't take the money back or move it to a sibling. At the age your state sets (often 18 or 21, sometimes up to 25), your child gets full control and can spend it on anything.</li>
+        <li><strong>Taxes:</strong> dividends and realized gains are taxed every year. There's no special tax shelter.</li>
+        <li><strong>College aid:</strong> the federal formula counts up to 20% of a student's assets, which includes a UTMA, versus up to 5.64% for a parent-owned 529.</li>
+        <li><strong>A simple way to choose:</strong> use a 529 for money meant for school. Use a UTMA for money you're comfortable giving your child for good. Keep money you may need yourself in your own name.</li>
+      </ul>
+
+      <h3>UTMA vs. 529</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>UTMA</th><th>529</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Who owns it</td><td>The child</td><td>Usually the parent</td></tr>
+            <tr><td>Spend it on</td><td>Anything that benefits the child</td><td>Qualified education costs, to stay tax-free</td></tr>
+            <tr><td>Tax on growth</td><td>Taxed yearly</td><td>Tax-free if used for education</td></tr>
+            <tr><td>Change the child</td><td>No</td><td>Yes, to an eligible family member</td></tr>
+            <tr><td>Control at adulthood</td><td>Passes to the child</td><td>Stays with the owner</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How the "kiddie tax" works in 2026</h3>
+      <p>This applies to a child's investment income: dividends, interest and realized gains, not the account balance.</p>
+      <ul>
+        <li><strong>First $1,350:</strong> tax-free</li>
+        <li><strong>Next $1,350:</strong> taxed at the child's rate</li>
+        <li><strong>Above $2,700:</strong> taxed at the parent's rate</li>
+      </ul>
+      <p>Broad stock index ETFs are usually more tax-efficient here than bond funds, because bond interest is taxed as ordinary income. Whether your child needs to file a return depends on the year, so check IRS guidance or a tax professional.</p>
+
+      <h3>What I'm looking for in funds</h3>
+      <ul>
+        <li><strong>A broad US stock fund as the core.</strong> An S&amp;P 500 fund holds about 500 large companies, and a total-market fund holds thousands.</li>
+        <li><strong>Some international exposure,</strong> so one country's results don't drive everything.</li>
+        <li><strong>A small bond or short-term Treasury portion</strong> to soften drops. The longer the timeline, the smaller this needs to be.</li>
+        <li><strong>Low costs and few holdings:</strong> under about 0.10% a year on core funds, and only funds I can explain in a sentence.</li>
+      </ul>
+
+      <h3>How to open one</h3>
+      <ul>
+        <li>Pick a broker that offers custodial accounts, and compare fees and fractional shares.</li>
+        <li>Open it with yourself as custodian and your child as the minor. You'll need their Social Security number.</li>
+        <li>Check the transfer age for your state before you fund it.</li>
+        <li>Set up automatic contributions and reinvest dividends. In 2026, gifts above $19,000 per giver, per child can require a gift-tax return.</li>
+      </ul>
+
+      <h3>The prompt I use to research funds</h3>
+      <p>Paste this into an AI assistant that can search the web, and fill in the brackets. Leave out account numbers and Social Security numbers, and double-check the figures before you buy anything.</p>
+      <button type="button" class="copy-prompt" data-copy-prompt>Copy the prompt</button>
+      <pre class="prompt-box" tabindex="0" aria-label="ETF research prompt">Act as an ETF research assistant
+
+MY SITUATION (fill in)
+- Account type: [custodial UTMA / 529 / IRA / taxable brokerage]
+- Amount to invest: [$ lump sum or $ per year]
+- Time horizon: [years]
+- Risk comfort: [low / medium / high]
+- My current holdings or concentration: [none, or list them]
+- Broker: [Fidelity / Vanguard / Schwab / other]
+
+TASK
+Build a diversified ETF shortlist covering:
+- US total market, mid-cap and small-cap
+- Developed international and emerging markets
+- US bonds and short-term Treasuries, scaled to my risk comfort
+Use low-cost, broad index ETFs. Skip single stocks, leveraged or inverse funds, and narrow sector or theme funds unless I ask. If I already hold something, avoid duplicating it and say where the overlap is.
+
+RESEARCH RULES
+- Look up current data from the fund provider or a reliable source such as stockanalysis.com. Don't use memory for numbers.
+- Give the as-of date for all figures.
+- If a figure can't be verified, write "not verified" instead of guessing.
+- Don't invent returns. Where a fund is too new for 10-year data, say so.
+
+OUTPUT 1: COMPARISON TABLE
+Rows = funds (ticker and name). Columns:
+Fund | Role | Holdings (count) | Expense ratio | 1-yr return | 10-yr avg/yr | Dividends, last 12 months ($/share) | Yield | Allocation % | Amount invested ($)
+- Add a Total row: Allocation sums to 100% and Amount invested sums to my total amount.
+- Below the table, estimate annual dividend income = sum of (Amount invested × Yield), labeled as an estimate.
+
+OUTPUT 2: NOTES PER FUND
+Two or three lines each: what it holds, the top holdings or index it tracks, why it's in the mix, and any risk.
+
+OUTPUT 3: ALTERNATIVE ALLOCATIONS
+Give a conservative, balanced and growth version as simple lists of ticker and dollar amount. Mark which one fits my stated risk comfort.
+
+OUTPUT 4: OVERLAP AND RISKS
+- Where funds overlap, and whether I'm concentrated in one sector or country.
+- Tax notes for my account type, for example kiddie-tax rules for UTMA, or bond interest being ordinary income.
+- Interest-rate, currency and emerging-market risks.
+
+OUTPUT 5: NOT VERIFIED
+List everything you couldn't confirm, for example max drawdown, current commission-free status at my broker, or bond fund holdings.
+
+End with: "General information only, not financial advice. Past returns don't guarantee future results."</pre>
+
+      <div class="verdict">
+        <strong>The verdict:</strong> a UTMA fits flexible, long-term money I'm comfortable giving my son for good, kept in low-cost, diversified funds. It's the "anything he needs" bucket next to the 529, not a replacement for it. This is my own research, not financial or tax advice.
       </div>
     </article>
     <article data-post="emergency-fund">
@@ -1357,6 +1506,24 @@
     });
   });
   document.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closePost); });
+  if(body) body.addEventListener('click', function(ev){
+    var btn = ev.target.closest('[data-copy-prompt]');
+    if(!btn) return;
+    var box = body.querySelector('.prompt-box');
+    function selectText(){
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Selected. Now copy it';
+    }
+    if(!navigator.clipboard){ selectText(); return; }
+    navigator.clipboard.writeText(box.textContent).then(function(){
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = 'Copy the prompt'; }, 2000);
+    }, selectText);
+  });
   var closeBtn = document.getElementById('articleClose');
   if(closeBtn) closeBtn.addEventListener('click', closePost);
   document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') closePost(); });
