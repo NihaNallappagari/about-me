@@ -1023,10 +1023,11 @@
           <span class="name">Use the Dependent Care FSA</span>
           <span class="pill">Not started</span>
         </div>
-        <div class="item status-notstarted">
+        <div class="item status-progress">
           <span class="dot"></span>
           <span class="name">Optimize 401(k) contributions and match</span>
-          <span class="pill">Not started</span>
+          <span class="pill">In progress</span>
+          <a href="#post-401k" class="story" data-open-post="401k">Read the research →</a>
         </div>
       </div>
       </div>
@@ -1076,6 +1077,12 @@
         <span class="meta">Tax Advantages · Dec 2026</span>
         <h3>Maxing out my HSA and rethinking how it's invested</h3>
         <p>Why an HSA is one of the most tax-efficient accounts available, the 2026 limits, and why I'm treating it as long-term money instead of a checking account.</p>
+        <span class="post-link">Read the full research →</span>
+      </a>
+      <a class="post" href="#post-401k" data-open-post="401k">
+        <span class="meta">Tax Advantages · Dec 2026</span>
+        <h3>Optimizing my 401(k) contributions and employer match</h3>
+        <p>How to capture the full match, the 2026 limits, choosing between pre-tax and Roth, and the vesting and true-up traps that can quietly cost you money.</p>
         <span class="post-link">Read the full research →</span>
       </a>
       <div class="empty-post">
@@ -1381,56 +1388,131 @@ End with: "General information only, not financial advice. Past returns don't gu
         <li>A place to store receipts if I use the reimbursement approach.</li>
       </ul>
 
-      <h3>The prompt I use to research funds</h3>
-      <p>Paste this into an AI assistant that can search the web, and fill in the brackets. Check that your HSA custodian offers the funds it suggests. Leave out account numbers and Social Security numbers, and double-check the figures before you buy anything.</p>
+      <h3>The prompt I use to review my HSA</h3>
+      <p>Paste this into an AI assistant that can search the web, and fill in the brackets. Rounded amounts are fine. Leave out account numbers and Social Security numbers, and double-check the figures before you buy anything.</p>
       <button type="button" class="copy-prompt" data-copy-prompt>Copy the prompt</button>
-      <pre class="prompt-box" tabindex="0" aria-label="ETF research prompt">Act as an ETF research assistant. This is educational information, not personalized financial advice.
+      <pre class="prompt-box" tabindex="0" aria-label="HSA review prompt">Act as an HSA investing education assistant. Give general educational information, not personalized financial, tax or medical advice.
 
-MY SITUATION (fill in)
-- Account type: [custodial UTMA / 529 / HSA / IRA / taxable brokerage]
-- Amount to invest: [$ lump sum or $ per year]
-- Time horizon: [years]
-- Risk comfort: [low / medium / high]
-- My current holdings or concentration: [none, or list them]
-- Broker: [Fidelity / Vanguard / Schwab / other]
+MY SITUATION (fill in what you can; write "unsure" for anything you don't know)
+- HSA custodian (Fidelity, HealthEquity, Lively, my employer's provider, etc.): [name]
+- Total HSA balance: about $[amount], of which in cash: about $[amount], invested: about $[amount]
+- What I hold today (ticker or fund name, approximate $ or % of the invested part):
+  [e.g., 70% one stock, S&amp;P 500 fund $4,000, money market $2,000]
+- Health plan deductible and out-of-pocket max: $[amount] / $[amount]
+- Coverage: [self-only / family]. Expected medical costs this year: [low / medium / high, or $ estimate]
+- Contributions so far this year and planned for the rest: $[amount]
+- When I might use the invested money: [e.g., "10+ years, I'd rather pay bills from cash and let it grow" / "within 5 years"]
+- Risk comfort: [very low / low / medium]. Largest drop I could stomach: [e.g., 15%]
+- My age: [age], and my tax situation if relevant: [state]
+- Do I plan to pay medical bills out of pocket and reimburse myself later: [yes / no / unsure]
 
-TASK
-Build a diversified ETF shortlist covering:
-- US total market, mid-cap and small-cap
-- Developed international and emerging markets
-- US bonds and short-term Treasuries, scaled to my risk comfort
-Use low-cost, broad index ETFs. Skip single stocks, leveraged or inverse funds, and narrow sector or theme funds unless I ask. If I already hold something, avoid duplicating it and say where the overlap is.
+IF ANYTHING ESSENTIAL IS MISSING, ask me up to 5 short questions first. Otherwise start.
 
-RESEARCH RULES
-- Look up current data from the fund provider or a reliable source such as stockanalysis.com. Don't use memory for numbers.
-- Give the as-of date for all figures.
-- If a figure can't be verified, write "not verified" instead of guessing.
-- Don't invent returns. Where a fund is too new for 10-year data, say so.
+STEP 1: SIZE THE CASH BUFFER
+- Based on my deductible, out-of-pocket max and expected costs, suggest a range for how much to keep in cash or a money market fund inside the HSA, and show the reasoning.
+- Show what's left that could be invested for the long term.
 
-OUTPUT 1: COMPARISON TABLE
-Rows = funds (ticker and name). Columns:
-Fund | Role | Holdings (count) | Expense ratio | 1-yr return | 10-yr avg/yr | Dividends, last 12 months ($/share) | Yield | Allocation % | Amount invested ($)
-- Add a Total row: Allocation sums to 100% and Amount invested sums to my total amount.
-- Below the table, estimate annual dividend income = sum of (Amount invested × Yield), labeled as an estimate.
+STEP 2: DIAGNOSE WHAT I HOLD
+Show a table: Holding | Type | % of invested amount | Notes. Flag any single holding over about 10%, any dominant sector or country, overlapping funds, and fees that look high.
 
-OUTPUT 2: NOTES PER FUND
-Two or three lines each: what it holds, the top holdings or index it tracks, why it's in the mix, and any risk.
+STEP 3: OPTIONS AVAILABLE AT MY CUSTODIAN
+- Look up the actual investment menu and fee schedule for my custodian. Check for a cash minimum before investing, account fees, trading fees and any fund minimums.
+- If my custodian's choices are poor or expensive, say so and describe the trade-offs of transferring the HSA to a lower-cost one. Don't assume I'll transfer.
+- List low-cost, broad options on the menu: total-market or S&amp;P 500 index funds, international index funds, bond and Treasury funds, target-date funds, and money market. Give for each: name and ticker, what it holds, expense ratio, current yield, and the main risk.
 
-OUTPUT 3: ALTERNATIVE ALLOCATIONS
-Give a conservative, balanced and growth version as simple lists of ticker and dollar amount. Mark which one fits my stated risk comfort.
+STEP 4: EXAMPLE MIXES
+Show three example mixes for the invested portion (conservative, balanced, growth-leaning):
+Fund | Role | Allocation % | Amount ($)
+with a Total row. Mark which one best fits my stated risk comfort and time horizon, and explain how a bad year could affect it in rough dollars, labeled as an illustration.
 
-OUTPUT 4: OVERLAP AND RISKS
-- Where funds overlap, and whether I'm concentrated in one sector or country.
-- Tax notes for my account type, for example kiddie-tax rules for UTMA, or bond interest being ordinary income.
-- Interest-rate, currency and emerging-market risks.
+STEP 5: HSA-SPECIFIC RULES
+Summarize, with current figures and the source for each:
+- This year's contribution limit for my coverage type, and how much room I have left
+- The tax treatment (pre-tax contributions, tax-free growth, tax-free medical withdrawals) and the penalties for non-medical withdrawals before and after 65
+- The "pay now, reimburse later" approach and the receipt-keeping it needs
+- Any state tax differences for my state
 
-OUTPUT 5: NOT VERIFIED
-List everything you couldn't confirm, for example max drawdown, current commission-free status at my broker, or bond fund holdings.
+STEP 6: NEXT STEPS
+A short checklist of things to confirm with my plan administrator and a licensed advisor or tax professional before acting.
+
+RULES
+- Look up current data. Don't use memory for numbers, and give the as-of date and source for each figure.
+- If you can't verify something, write "not verified" instead of guessing.
+- Don't predict returns or tell me what to buy. Show options and trade-offs.
+- Use plain language.
 
 End with: "General information only, not financial advice. Past returns don't guarantee future results."</pre>
 
       <div class="verdict">
         <strong>The verdict:</strong> if you're eligible, an HSA is one of the best uses of tax-advantaged room. Contribute as much as the limit allows, keep a cash buffer for near-term costs, and invest the rest for the long run in low-cost index funds. General information only, not tax or financial advice.
+      </div>
+    </article>
+    <article data-post="401k">
+      <div class="article-meta">Tax Advantages · Dec 2026</div>
+      <h2>Optimizing my 401(k) contributions and employer match</h2>
+      <p>A 401(k) is easy to set up and easy to leave on autopilot, which is exactly why small mistakes can quietly cost thousands over a career. This is the research behind how I'm thinking about mine: capturing the whole match, choosing between pre-tax and Roth, and avoiding the traps. It is general information, not advice for your situation.</p>
+
+      <h3>Step one: never leave the match on the table</h3>
+      <p>An employer match is part of your pay. If a plan matches 50% of the first 6% you contribute, then contributing 6% earns an immediate 50% return on that money, before any investment growth. Every plan words it differently, so I read three things in the plan summary: the match formula, the vesting schedule, and whether the plan has a "true-up" (explained below). Contributing at least enough to get the full match is the baseline before anything else on this page.</p>
+
+      <h3>The 2026 limits</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Limit</th><th>2026</th><th>Who it applies to</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Employee contribution limit</td><td>$24,500</td><td>Everyone, across all 401(k)/403(b) plans combined</td></tr>
+            <tr><td>Catch-up, age 50+</td><td>+$8,000</td><td>Ages 50 and older</td></tr>
+            <tr><td>"Super" catch-up, ages 60–63</td><td>+$11,250 (instead of $8,000)</td><td>Ages 60 through 63</td></tr>
+            <tr><td>Total from all sources</td><td>$72,000, plus any catch-up</td><td>Employee + employer + after-tax, per employer's plan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The employee limit belongs to you, not to a plan. If you change jobs mid-year, contributions to both employers' plans count against the same $24,500. The employer match doesn't count toward it.</p>
+
+      <h3>Pre-tax or Roth?</h3>
+      <ul>
+        <li><strong>Pre-tax (traditional):</strong> lowers this year's taxable income, and withdrawals in retirement are taxed. It tends to suit people in a higher bracket now than they expect later.</li>
+        <li><strong>Roth 401(k):</strong> no tax break now, but qualified withdrawals are tax-free. It tends to suit people early in their career or expecting a higher bracket later.</li>
+        <li><strong>A mix:</strong> splitting between the two spreads out the tax risk, since nobody knows future tax rates.</li>
+      </ul>
+      <p>Employer matches are usually pre-tax, even if your own contributions are Roth, though some plans now allow Roth matches. It's worth checking the plan rules.</p>
+
+      <h3>Vesting: the match isn't always yours right away</h3>
+      <p>Your own contributions are always 100% yours. Employer contributions can be subject to a vesting schedule. A "cliff" schedule gives you the full match after a set period, and a "graded" schedule vests a portion each year. If I'm close to a vesting date, that can be a reason to delay a job change. Unvested match is forfeited when you leave.</p>
+
+      <h3>The true-up trap</h3>
+      <p>Some plans match each paycheck. If you max out your contribution early in the year (say, by August) and your contributions stop, you may miss the match for the remaining pay periods. A "true-up" provision fixes this by recalculating at year-end. Without one, spreading contributions evenly across the year is safer than front-loading, even if it feels less efficient.</p>
+
+      <h3>What I check in the plan itself</h3>
+      <ul>
+        <li><strong>Fund costs:</strong> expense ratios on the index funds or target-date fund (lower is better, and the difference compounds).</li>
+        <li><strong>Plan fees:</strong> administrative fees shown on the annual fee disclosure.</li>
+        <li><strong>Roth option:</strong> whether the plan offers a Roth 401(k).</li>
+        <li><strong>After-tax contributions:</strong> some plans allow after-tax contributions beyond the $24,500 limit, up to the $72,000 total, with an in-plan Roth conversion (often called the "mega backdoor Roth"). Plans that allow it are the exception.</li>
+        <li><strong>Auto-escalation:</strong> raising my contribution a point or two each year, ideally timed to raises.</li>
+      </ul>
+
+      <h3>Changing jobs: what to do with old 401(k)s</h3>
+      <ul>
+        <li><strong>Leave it in the old plan,</strong> if it has good, low-cost funds.</li>
+        <li><strong>Roll it into the new employer's plan</strong> to keep everything in one place, if the new plan is good.</li>
+        <li><strong>Roll it into an IRA</strong> for the widest investment choice, usually at low cost.</li>
+        <li><strong>Cash it out:</strong> almost always a mistake, since it triggers income tax and usually a 10% early-withdrawal penalty.</li>
+      </ul>
+      <p>Direct rollovers, where the money moves from one institution to another without passing through me, avoid withholding and deadlines. I also check for unvested match before moving anything.</p>
+
+      <h3>What's left to check</h3>
+      <ul>
+        <li>The exact match formula, vesting schedule and true-up rule at my current or next employer.</li>
+        <li>Whether pre-tax, Roth or a mix fits my expected income path.</li>
+        <li>The cost of the funds I hold, and whether consolidating old plans makes sense.</li>
+        <li>That my total contributions across employers stay within the $24,500 limit for the year.</li>
+      </ul>
+
+      <div class="verdict">
+        <strong>The verdict:</strong> capture the full match first, then raise contributions toward the limit as income allows, choose pre-tax or Roth deliberately instead of by default, and keep fees low. Watch vesting and true-up rules, and roll old plans over directly when changing jobs. General information only, not tax or financial advice.
       </div>
     </article>
     <article data-post="emergency-fund">
