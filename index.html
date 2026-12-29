@@ -678,25 +678,11 @@
   @keyframes fade-in{ from{ opacity:0; } to{ opacity:1; } }
   .about-hero{ padding-block:56px 48px; }
 
-  @media (max-width:760px){
-    .nav-row{ flex-direction:column; align-items:stretch; gap:10px; padding-block:12px; }
-    .tab-btn{ flex:1 1 auto; font-size:.8rem; padding:7px 6px; }
+  @media (max-width:640px){
+    .nav-row{ gap:10px; }
+    .brand{ font-size:.92rem; line-height:1.15; }
+    .tab-btn{ font-size:.74rem; padding:7px 10px; }
   }
-  @media (max-width:480px){ .tab-more{ display:none; } }
-
-  /* ---------- technical tab ---------- */
-  .tech-hero{ padding-block:32px 36px; }
-  .construction{
-    display:flex;
-    gap:12px;
-    margin-bottom:36px;
-    padding:14px 18px;
-    border:1.5px dashed var(--marigold);
-    border-radius:14px;
-    background:color-mix(in srgb, var(--marigold) 14%, var(--card));
-    line-height:1.55;
-  }
-  .resource-empty{ margin:0; }
 
   /* ---------- accordion categories ---------- */
   .cat-head{ cursor:pointer; user-select:none; }
@@ -735,8 +721,7 @@
     <div class="brand">Niharika <em>Nallappagari</em></div>
     <div class="tabs" role="tablist" aria-label="Site sections">
       <button type="button" class="tab-btn" data-tab="about" role="tab">About Me</button>
-      <button type="button" class="tab-btn" data-tab="technical" role="tab" aria-label="Technical Learnings">Technical<span class="tab-more"> Learnings</span></button>
-      <button type="button" class="tab-btn" data-tab="financial" role="tab" aria-label="Financial Learnings">Financial<span class="tab-more"> Learnings</span></button>
+      <button type="button" class="tab-btn" data-tab="financial" role="tab">Financial Learnings</button>
     </div>
   </div>
 </nav>
@@ -861,86 +846,8 @@
   </main>
 
   <footer>
-    <div class="wrap">Thanks for stopping by — more of what I'm working through, technically and financially, is in the other tabs.</div>
+    <div class="wrap">Thanks for stopping by — more of what I'm working through, personally, is one tab over.</div>
   </footer>
-</div>
-
-<div id="tab-technical" class="tab-panel" hidden>
-  <header class="hero tech-hero">
-    <div class="wrap">
-      <div class="construction" role="note">
-        <span aria-hidden="true">🚧</span>
-        <span><strong>Still under construction.</strong> I'm dumping everything here for now and will organize it soon.</span>
-      </div>
-      <div class="eyebrow">Resources that helped me</div>
-      <h1>Technical <span class="accent">learnings.</span></h1>
-      <p class="lede">
-        Welcome again! Over the past few years, I had to go through the interview process. These are the resources that helped me along the way.
-      </p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="block reveal" id="system-design">
-      <div class="section-head">
-        <div>
-          <div class="kicker">References</div>
-          <h2>System design</h2>
-        </div>
-      </div>
-      <div class="cat" style="--cat-color:var(--teal)">
-        <p class="cat-note resource-empty">Resources coming soon</p>
-      </div>
-    </section>
-
-    <section class="block reveal" id="data-structures">
-      <div class="section-head">
-        <div>
-          <div class="kicker">References</div>
-          <h2>Data structures</h2>
-        </div>
-      </div>
-      <div class="cat" style="--cat-color:var(--marigold)">
-        <p class="cat-note resource-empty">Resources coming soon</p>
-      </div>
-    </section>
-
-    <section class="block reveal" id="ai-debugging">
-      <div class="section-head">
-        <div>
-          <div class="kicker">References</div>
-          <h2>AI debugging</h2>
-        </div>
-      </div>
-      <div class="cat" style="--cat-color:var(--teal)">
-        <p class="cat-note resource-empty">Resources coming soon</p>
-      </div>
-    </section>
-
-    <section class="block reveal" id="rag-llm-roadmap">
-      <div class="section-head">
-        <div>
-          <div class="kicker">References</div>
-          <h2>RAG &amp; LLMs roadmap</h2>
-        </div>
-      </div>
-      <div class="cat" style="--cat-color:var(--marigold)">
-        <p class="cat-note resource-empty">Resources coming soon</p>
-      </div>
-    </section>
-
-    <section class="block reveal" id="miscellaneous">
-      <div class="section-head">
-        <div>
-          <div class="kicker">References</div>
-          <h2>Miscellaneous</h2>
-        </div>
-      </div>
-      <div class="cat" style="--cat-color:var(--teal)">
-        <p class="cat-note resource-empty">Resources coming soon</p>
-      </div>
-    </section>
-  </main>
 </div>
 
 <div id="tab-financial" class="tab-panel" hidden>
@@ -1780,19 +1687,17 @@ End with: "General information only, not financial advice. Past returns don't gu
 
   var tabBtns = document.querySelectorAll('.tab-btn');
   var tabAbout = document.getElementById('tab-about');
-  var tabTechnical = document.getElementById('tab-technical');
   var tabFinancial = document.getElementById('tab-financial');
   function setTab(name){
     if(tabAbout) tabAbout.hidden = (name !== 'about');
-    if(tabTechnical) tabTechnical.hidden = (name !== 'technical');
     if(tabFinancial) tabFinancial.hidden = (name !== 'financial');
     tabBtns.forEach(function(b){
       var active = b.getAttribute('data-tab') === name;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', active ? 'true' : 'false');
     });
-    if(name !== 'about'){
-      document.querySelectorAll('#tab-' + name + ' .reveal').forEach(function(el){ el.classList.add('in'); });
+    if(name === 'financial'){
+      document.querySelectorAll('#tab-financial .reveal').forEach(function(el){ el.classList.add('in'); });
     }
   }
   tabBtns.forEach(function(b){
